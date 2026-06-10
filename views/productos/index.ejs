@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey Buns! — Productos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>🍔 Productos del Menú</h1>
+      <a href="/productos/nuevo" class="btn btn-primary">+ Agregar producto</a>
+    </div>
+
+    <% if (mensaje) { %>
+      <div class="alert alert-success"><%= mensaje %></div>
+    <% } %>
+
+    <div class="card">
+      <% if (productos.length === 0) { %>
+        <p class="text-muted">No hay productos todavía. ¡Agrega el primero!</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Disponible</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% productos.forEach(p => { %>
+              <tr>
+                <td><strong><%= p.nombre %></strong></td>
+                <td><%= p.categoria %></td>
+                <td>$<%= p.precio.toFixed(2) %></td>
+                <td>
+                  <span class="badge <%= p.disponible ? 'badge-si' : 'badge-no' %>">
+                    <%= p.disponible ? 'Sí' : 'No' %>
+                  </span>
+                </td>
+                <td>
+                  <div class="acciones">
+                    <a href="/productos/<%= p._id %>" class="btn btn-secondary btn-sm">Ver</a>
+                    <a href="/productos/<%= p._id %>/editar" class="btn btn-primary btn-sm">Editar</a>
+                    <form method="POST" action="/productos/<%= p._id %>/eliminar"
+                          onsubmit="return confirm('¿Eliminar este producto?')">
+                      <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey Buns! — Órdenes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>📋 Órdenes</h1>
+      <a href="/ordenes/nueva" class="btn btn-primary">+ Nueva orden</a>
+    </div>
+
+    <% if (mensaje) { %>
+      <div class="alert alert-success"><%= mensaje %></div>
+    <% } %>
+
+    <div class="card">
+      <% if (ordenes.length === 0) { %>
+        <p class="text-muted">No hay órdenes todavía.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Productos</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% ordenes.forEach(o => { %>
+              <tr>
+                <td><strong><%= o.cliente %></strong></td>
+                <td><%= o.productos.map(p => p.nombre).join(', ') %></td>
+                <td>$<%= o.total.toFixed(2) %></td>
+                <td>
+                  <span class="badge
+                    <%= o.estado === 'pendiente' ? 'badge-pendiente' :
+                        o.estado === 'en preparación' ? 'badge-preparacion' :
+                        o.estado === 'listo' ? 'badge-listo' : 'badge-cancelado' %>">
+                    <%= o.estado %>
+                  </span>
+                </td>
+                <td><%= o.createdAt.toLocaleDateString('es-MX') %></td>
+                <td>
+                  <div class="acciones">
+                    <a href="/ordenes/<%= o._id %>" class="btn btn-secondary btn-sm">Ver</a>
+                    <a href="/ordenes/<%= o._id %>/editar" class="btn btn-primary btn-sm">Editar</a>
+                    <form method="POST" action="/ordenes/<%= o._id %>/eliminar"
+                          onsubmit="return confirm('¿Eliminar esta orden?')">
+                      <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

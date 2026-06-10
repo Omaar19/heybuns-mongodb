@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey Buns! — Orden de <%= orden.cliente %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+    <a href="/ordenes" class="btn btn-secondary btn-sm">← Volver</a>
+    <br><br>
+    <div class="card">
+      <h1>Orden de <%= orden.cliente %></h1>
+      <p>
+        <strong>Estado:</strong>
+        <span class="badge
+          <%= orden.estado === 'pendiente' ? 'badge-pendiente' :
+              orden.estado === 'en preparación' ? 'badge-preparacion' :
+              orden.estado === 'listo' ? 'badge-listo' : 'badge-cancelado' %>">
+          <%= orden.estado %>
+        </span>
+      </p>
+      <p><strong>Fecha:</strong> <%= orden.createdAt.toLocaleString('es-MX') %></p>
+      <% if (orden.notas) { %>
+        <p><strong>Notas:</strong> <%= orden.notas %></p>
+      <% } %>
+
+      <h2 style="margin-top:16px;">Productos pedidos:</h2>
+      <table>
+        <thead>
+          <tr><th>Producto</th><th>Categoría</th><th>Precio</th></tr>
+        </thead>
+        <tbody>
+          <% orden.productos.forEach(p => { %>
+            <tr>
+              <td><%= p.nombre %></td>
+              <td><%= p.categoria %></td>
+              <td>$<%= p.precio.toFixed(2) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <p style="margin-top:12px; font-size:1.1rem;"><strong>Total: $<%= orden.total.toFixed(2) %></strong></p>
+
+      <div class="acciones mt-16">
+        <a href="/ordenes/<%= orden._id %>/editar" class="btn btn-primary">Editar</a>
+        <form method="POST" action="/ordenes/<%= orden._id %>/eliminar"
+              onsubmit="return confirm('¿Eliminar esta orden?')">
+          <button type="submit" class="btn btn-danger">Eliminar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
